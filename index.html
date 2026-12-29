@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="el">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ela Aleko</title>
-    <script type="module" crossorigin src="./assets/index-DWOZ3KM7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-w7J-cJmE.css">
+    <title>Έλα Αλέκο</title>
+    <script type="module" crossorigin src="./assets/index-RjmszuOZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7MKyR3jZ.css">
   </head>
   <body class="start">
     <canvas id="view"></canvas>
@@ -13,50 +13,49 @@
     <div id="curtain"></div>
     <p id="status" role="status" hidden></p>
     <div id="hud" hidden>
-      <small>Score</small>
+      <small data-text="score">Σκορ</small>
       <div id="score"><strong></strong><span id="poops" role="img"></span></div>
       <div id="hearts" role="img"></div>
-      <small>Life</small>
+      <small data-text="life">Ζωή</small>
       <div id="life" class="bar"><span></span></div>
-      <small>Belly</small>
+      <small data-text="belly">Κοιλιά</small>
       <div id="belly" class="bar"><span></span></div>
     </div>
     <div id="clocks">
-      <div id="clock" hidden>Time<strong></strong><span id="extra"></span></div>
-      <div id="countdown" hidden>Get out in<strong></strong></div>
+      <div id="clock" hidden><span data-text="time">Χρόνος</span><strong></strong><span id="extra"></span></div>
+      <div id="countdown" hidden><span data-text="getOutIn">Βγες σε</span><strong></strong></div>
     </div>
-    <p id="order" role="alert" hidden>Get outside to poop!</p>
-    <p id="help" hidden>Walk: WASD or arrow keys. Run: hold Shift. Poke: Space.</p>
+    <p id="order" role="alert" hidden data-text="getOut">Βγες έξω για κακά!</p>
+    <p id="help" hidden data-text="help">Περπάτα: WASD ή βελάκια. Τρέξε: κράτα Shift. Σκούντα: Space.</p>
     <div id="walk" hidden><div id="joystick"><div id="knob"></div></div></div>
     <button id="action" type="button" tabindex="-1" hidden></button>
     <div id="start" class="screen" role="dialog" aria-labelledby="start-title">
       <div>
-        <h1 id="start-title">Ela Aleko</h1>
-        <p>You are a hungry dog. Get as many points as you can!<br />You have <b data-number="minutes"></b> minutes and <b data-number="lives"></b> lives.</p>
-        <p class="keys"><b>Walk</b> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows<br /><b>Run</b> hold <kbd>Shift</kbd><br /><b>Poke</b> <kbd>Space</kbd></p>
-        <p class="thumbs"><b>Walk</b> joystick on the left<br /><b>Run</b> push it all the way<br /><b>Poke</b> blue button</p>
+        <h1 id="start-title" data-text="title">Έλα Αλέκο</h1>
+        <p><span data-text="goal">Είσαι ένας πεινασμένος σκύλος. Μάζεψε όσους περισσότερους πόντους μπορείς!</span><br /><span data-text="limits" class="bold-numbers">Έχεις <b>2</b> λεπτά και <b>3</b> ζωές.</span></p>
+        <p class="keys"><b data-text="walk">Περπάτα</b> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <span data-text="orArrows">ή βελάκια</span><br /><b data-text="run">Τρέξε</b> <span data-text="hold">κράτα πατημένο το</span> <kbd>Shift</kbd><br /><b data-text="poke">Σκούντα</b> <kbd>Space</kbd></p>
+        <p class="thumbs"><b data-text="walk">Περπάτα</b> <span data-text="joystickLeft">joystick αριστερά</span><br /><b data-text="run">Τρέξε</b> <span data-text="pushAllTheWay">σπρώξ’ το τέρμα</span><br /><b data-text="poke">Σκούντα</b> <span data-text="blueButton">μπλε κουμπί</span></p>
         <ul>
-          <li><span>🐾</span><div><b>Go close to people and poke them.</b> They give you food, and food is points.</div></li>
-          <li><span id="sign-warning"></span><div><b>Yellow face: risky!</b> You can still poke, but they may get angry.</div></li>
-          <li><span id="sign-angry"></span><div><b>Red face: run away!</b> If you stay close, you lose a life.</div></li>
-          <li><span>💩</span><div><b>Belly full: run to the yard to poop!</b> The door is on the right. +<span data-number="points"></span> points.</div></li>
-          <li><span>🚫</span><div><b>Don’t poop inside!</b> You lose a life.</div></li>
+          <li><span>🐾</span><div><b data-text="tipPoke">Πλησίασε τους πελάτες και σκούντα τους.</b> <span data-text="tipPokeMore">Σου δίνουν φαγητό, και το φαγητό δίνει πόντους.</span></div></li>
+          <li><span id="sign-warning"></span><div><b data-text="tipYellow">Κίτρινη μουτρωμένη φάτσα: ρίσκο!</b> <span data-text="tipYellowMore">Σκούντα αν θες κι άλλο, αλλά μπορεί να θυμώσουν.</span></div></li>
+          <li><span id="sign-angry"></span><div><b data-text="tipRed">Κόκκινη φάτσα: τρέχα μακριά!</b> <span data-text="tipRedMore">Αν μείνεις κοντά, χάνεις μια ζωή.</span></div></li>
+          <li><span>💩</span><div><b data-text="tipBelly">Γεμάτη κοιλιά: τρέξε στην αυλή για κακά!</b> <span data-text="tipBellyMore">Η πόρτα είναι δεξιά. +100 πόντοι.</span></div></li>
+          <li><span>🚫</span><div><b data-text="tipInside">Μην τα κάνεις μέσα!</b> <span data-text="tipInsideMore">Χάνεις μια ζωή.</span></div></li>
         </ul>
-        <button type="button" tabindex="-1" disabled>Loading…</button>
-        <small>or press Enter</small>
-        <a href="./credits.html" target="_blank" tabindex="-1">Credits</a>
+        <button type="button" tabindex="-1" disabled>Φορτώνει…</button>
+        <div class="links"><small data-text="orEnter">ή πάτα Enter</small><button type="button" class="language" lang="en" tabindex="-1" data-text="otherLanguage">English</button><a href="./credits.html" target="_blank" tabindex="-1" data-text="credits">Συντελεστές</a></div>
       </div>
     </div>
-    <div id="end" class="screen" role="dialog" aria-label="Final score" hidden>
+    <div id="end" class="screen" role="dialog" aria-labelledby="end-title" hidden>
       <div>
         <dl>
-          <dt>Food</dt><dd id="end-food"></dd>
-          <dt>Yard poops</dt><dd id="end-poops"></dd>
-          <dt>Final score</dt><dd id="end-total"></dd>
+          <dt data-text="food">Φαγητό</dt><dd id="end-food"></dd>
+          <dt data-text="yardPoops">Κακά στην αυλή</dt><dd id="end-poops"></dd>
+          <dt id="end-title" data-text="finalScore">Τελικό σκορ</dt><dd id="end-total"></dd>
         </dl>
         <p id="end-best"></p>
-        <button type="button" tabindex="-1">Play again</button>
-        <small>or press Enter</small>
+        <button type="button" tabindex="-1" data-text="playAgain">Παίξε ξανά</button>
+        <div class="links"><small data-text="orEnter">ή πάτα Enter</small><button type="button" class="language" lang="en" tabindex="-1" data-text="otherLanguage">English</button></div>
       </div>
     </div>
     <button id="mute" type="button" tabindex="-1">
