@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ela Aleko</title>
+    <script type="module" crossorigin src="./assets/index-DWOZ3KM7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-w7J-cJmE.css">
+  </head>
+  <body class="start">
+    <canvas id="view"></canvas>
+    <div id="alarm"></div>
+    <div id="curtain"></div>
+    <p id="status" role="status" hidden></p>
+    <div id="hud" hidden>
+      <small>Score</small>
+      <div id="score"><strong></strong><span id="poops" role="img"></span></div>
+      <div id="hearts" role="img"></div>
+      <small>Life</small>
+      <div id="life" class="bar"><span></span></div>
+      <small>Belly</small>
+      <div id="belly" class="bar"><span></span></div>
+    </div>
+    <div id="clocks">
+      <div id="clock" hidden>Time<strong></strong><span id="extra"></span></div>
+      <div id="countdown" hidden>Get out in<strong></strong></div>
+    </div>
+    <p id="order" role="alert" hidden>Get outside to poop!</p>
+    <p id="help" hidden>Walk: WASD or arrow keys. Run: hold Shift. Poke: Space.</p>
+    <div id="walk" hidden><div id="joystick"><div id="knob"></div></div></div>
+    <button id="action" type="button" tabindex="-1" hidden></button>
+    <div id="start" class="screen" role="dialog" aria-labelledby="start-title">
+      <div>
+        <h1 id="start-title">Ela Aleko</h1>
+        <p>You are a hungry dog. Get as many points as you can!<br />You have <b data-number="minutes"></b> minutes and <b data-number="lives"></b> lives.</p>
+        <p class="keys"><b>Walk</b> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows<br /><b>Run</b> hold <kbd>Shift</kbd><br /><b>Poke</b> <kbd>Space</kbd></p>
+        <p class="thumbs"><b>Walk</b> joystick on the left<br /><b>Run</b> push it all the way<br /><b>Poke</b> blue button</p>
+        <ul>
+          <li><span>🐾</span><div><b>Go close to people and poke them.</b> They give you food, and food is points.</div></li>
+          <li><span id="sign-warning"></span><div><b>Yellow face: risky!</b> You can still poke, but they may get angry.</div></li>
+          <li><span id="sign-angry"></span><div><b>Red face: run away!</b> If you stay close, you lose a life.</div></li>
+          <li><span>💩</span><div><b>Belly full: run to the yard to poop!</b> The door is on the right. +<span data-number="points"></span> points.</div></li>
+          <li><span>🚫</span><div><b>Don’t poop inside!</b> You lose a life.</div></li>
+        </ul>
+        <button type="button" tabindex="-1" disabled>Loading…</button>
+        <small>or press Enter</small>
+        <a href="./credits.html" target="_blank" tabindex="-1">Credits</a>
+      </div>
+    </div>
+    <div id="end" class="screen" role="dialog" aria-label="Final score" hidden>
+      <div>
+        <dl>
+          <dt>Food</dt><dd id="end-food"></dd>
+          <dt>Yard poops</dt><dd id="end-poops"></dd>
+          <dt>Final score</dt><dd id="end-total"></dd>
+        </dl>
+        <p id="end-best"></p>
+        <button type="button" tabindex="-1">Play again</button>
+        <small>or press Enter</small>
+      </div>
+    </div>
+    <button id="mute" type="button" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="speaker" d="M3 9v6h4l5 4.5v-15L7 9z" />
+        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13" />
+        <path class="cross" d="M16 9.5l5 5M21 9.5l-5 5" />
+      </svg>
+    </button>
+  </body>
+</html>
